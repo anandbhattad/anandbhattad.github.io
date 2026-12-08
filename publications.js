@@ -218,6 +218,15 @@ const AUTHOR_LINKS = {
   "Jean-Fran\u00e7ois Lalonde": "https://vision.gel.ulaval.ca/~jflalonde/",
   "Jia-Bin Huang": "https://jbhuang0604.github.io/",
   "Jiahan Zhang": "https://me.jiahanzhang.top/",
+  "Shaoteng Liu": "https://www.shaotengliu.com/",
+  "Tianyu Wang": "https://stevewongv.github.io/",
+  "Chongjian Ge": "https://chongjiange.github.io/",
+  "Soo Ye Kim": "https://sites.google.com/view/sooyekim",
+  "Yijun Li": "https://yijunmaverick.github.io/",
+  "Yuqian Zhou": "https://yzhouas.github.io/",
+  "Zhifei Zhang": "https://zzutk.github.io/",
+  "Haodong Li": "https://haodong2000.github.io/",
+  "Zhe Lin": "https://sites.google.com/site/zhelin625/home",
   "Jun Myeong Choi": "https://chedgekorea.github.io/",
   "Konpat Preechakul": "https://konpat.me/",
   "Liwen Wu": "https://lwwu2.github.io/",
@@ -528,6 +537,26 @@ if (typeof module !== 'undefined') {
 // );
 
 // Adding Publications
+
+addPublication(
+  "./images/worldbind_backflip.mp4",
+  "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+  "Jiahan Zhang, Shaoteng Liu, Tianyu Wang, Chongjian Ge, Soo Ye Kim, Yijun Li, Yuqian Zhou, Zhifei Zhang, Haodong Li, Zhe Lin, Anand Bhattad",
+  "Preprint, arXiv 2026",
+  "https://arxiv.org/abs/2612.11686",
+  "https://worldbind.github.io/", // project page
+  "", // code link (not released yet)
+  "https://arxiv.org/abs/2612.11686",
+  "", // github-repo-name
+  "One video model for six 4D composition tasks: paired RGB and world-coordinate (XYZ) guidance ties every region to its reference, learned from monocular videos alone.",
+  "In Submission",
+  "pre-print",
+  true,
+  true,
+  [],
+  "",
+  "2026-12-08"
+);
 
 addPublication(
   "./images/rediverse_web.mp4",
