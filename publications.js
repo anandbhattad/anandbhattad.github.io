@@ -316,7 +316,7 @@ async function renderPublications(filter = "highlights") {
   Object.keys(byYear)
     .sort((a, b) => a === "In Submission" ? -1 : b === "In Submission" ? 1 : b - a)
     .forEach((y) => {
-      $list.append(`<h3 class="publication-year">${y}</h3>`);
+      $list.append(`<h3 class="publication-year">${y === "In Submission" ? "Preprints" : y}</h3>`);
       byYear[y].forEach((p) => $list.append(genPubHTML(p)));
     });
 
@@ -559,18 +559,58 @@ addPublication(
 );
 
 addPublication(
+  "./images/powersim_mirror.mp4",
+  "PowerSim: Differentiable Physics Simulation and Rendering with Power Diagrams",
+  "Trong-Tung Nguyen, Anand Bhattad",
+  "ICLR 2027",
+  "https://arxiv.org/abs/2609.38153",
+  "https://power-sim.github.io/", // project page
+  "https://github.com/nttung1110/PowerSim", // code link
+  "https://arxiv.org/abs/2609.38153",
+  "", // github-repo-name
+  "Differentiable MPM dynamics on a PowerFoam power-diagram scene: poke captured scenes, recover materials, compose objects, and ray-trace reflections that stay consistent as they deform.",
+  "2027",
+  "published",
+  true,
+  true,
+  [],
+  "",
+  "2026-09-30"
+);
+
+addPublication(
+  "./images/omniray_teaser.jpg",
+  "OmniRay: Camera-Agnostic Monocular 3D Reconstruction with Composite Ray Fields",
+  "Namitha Guruprasad, Abhay Yadav, Cheng Peng, Rama Chellappa<sup>†</sup>, Anand Bhattad<sup>†</sup>",
+  "ICLR 2027",
+  "https://arxiv.org/abs/2610.31645",
+  "https://nam1410.github.io/omniray/", // project page
+  "", // code: TBD
+  "https://arxiv.org/abs/2610.31645",
+  "", // github-repo-name
+  "Single-image 3D from pinhole, GoPro, fisheye, catadioptric, and panoramic cameras, with no intrinsics and no camera-type input at inference.",
+  "2027",
+  "published",
+  true,
+  false,
+  [],
+  "",
+  "2026-10-22"
+);
+
+addPublication(
   "./images/rediverse_web.mp4",
   "Restoring Diversity in Distilled Image and Video Generators by Probing Activations",
   "Furkan Horoz, Ozgur Kara, Kaan Oktay, Adil Kaan Akan, Atakan Kara, Anand Bhattad<sup>†</sup>, James Matthew Rehg<sup>†</sup>",
-  "Preprint, arXiv 2026",
+  "ICLR 2027",
   "https://arxiv.org/abs/2611.18550",
   "https://rediverse-distillation.github.io/rediverse-distillation/", // project page
   "https://github.com/H-furkan/rediverse", // code link
   "https://arxiv.org/abs/2611.18550",
   "", // github-repo-name
   "Distilled image and video generators lose diversity by packing activation variance into too few directions; ReDiverse restores them with a light adapter or by training-free steering along the teacher's PCA directions.",
-  "In Submission",
-  "pre-print",
+  "2027",
+  "published",
   false,
   true,
   [],
@@ -599,26 +639,6 @@ addPublication(
 );
 
 addPublication(
-  "./images/omniray_teaser.jpg",
-  "OmniRay: Camera-Agnostic Monocular 3D Reconstruction with Composite Ray Fields",
-  "Namitha Guruprasad, Abhay Yadav, Cheng Peng, Rama Chellappa<sup>†</sup>, Anand Bhattad<sup>†</sup>",
-  "Preprint, arXiv 2026",
-  "https://arxiv.org/abs/2610.31645",
-  "https://nam1410.github.io/omniray/", // project page
-  "", // code: TBD
-  "https://arxiv.org/abs/2610.31645",
-  "", // github-repo-name
-  "Single-image 3D from pinhole, GoPro, fisheye, catadioptric, and panoramic cameras, with no intrinsics and no camera-type input at inference.",
-  "In Submission",
-  "pre-print",
-  true,
-  false,
-  [],
-  "",
-  "2026-10-22"
-);
-
-addPublication(
   {src: "./images/gencine_teaser.mp4", control: "./images/gencine_control.mp4", kind: "i2v"},
   "Generative Cinematographer: Composing Camera and Object Motion in 3D",
   "Jiahan Zhang, Chaohao Yang, Namitha Guruprasad, Vivekjyoti Banerjee, Trong-Tung Nguyen, Alan Yuille, Anand Bhattad",
@@ -636,26 +656,6 @@ addPublication(
   [],
   "",
   "2026-10-01"
-);
-
-addPublication(
-  "./images/powersim_mirror.mp4",
-  "PowerSim: Differentiable Physics Simulation and Rendering with Power Diagrams",
-  "Trong-Tung Nguyen, Anand Bhattad",
-  "Preprint, arXiv 2026",
-  "https://arxiv.org/abs/2609.38153",
-  "https://power-sim.github.io/", // project page
-  "https://github.com/nttung1110/PowerSim", // code link
-  "https://arxiv.org/abs/2609.38153",
-  "", // github-repo-name
-  "Differentiable MPM dynamics on a PowerFoam power-diagram scene: poke captured scenes, recover materials, compose objects, and ray-trace reflections that stay consistent as they deform.",
-  "In Submission",
-  "pre-print",
-  true,
-  true,
-  [],
-  "",
-  "2026-09-30"
 );
 
 addPublication(

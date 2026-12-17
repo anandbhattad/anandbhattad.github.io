@@ -243,22 +243,35 @@
 %---------- Paper / project / code links (illustrated CV only) ----------
 % \linkdef{key}{paper}{project}{code} in sections/links.tex; \pub prints an icon row for whatever is set.
 \newcommand{\linkdef}[4]{\expandafter\gdef\csname links@#1\endcsname{\def\lpaper{#2}\def\lproject{#3}\def\lcode{#4}}}
+% Optional explainer-video slot, kept separate so \linkdef keeps its 4 args.
+\newcommand{\videodef}[2]{\expandafter\gdef\csname video@#1\endcsname{\def\lvideo{#2}}}
+\def\lvideo{}
 \newcommand{\publinks}{%
   {\footnotesize\sffamily
    \ifx\lpaper\empty\else\myhref[darkgray]{\lpaper}{\faFilePdf~Paper}\hspace{1em}\fi
    \ifx\lproject\empty\else\myhref[darkgray]{\lproject}{\faGlobe~Project}\hspace{1em}\fi
-   \ifx\lcode\empty\else\myhref[darkgray]{\lcode}{\faGithub~Code}\fi}}
+   \ifx\lcode\empty\else\myhref[darkgray]{\lcode}{\faGithub~Code}\ifx\lvideo\empty\else\hspace{1em}\fi\fi
+   \ifx\lvideo\empty\else\myhref[darkgray]{\lvideo}{\faYoutube~Video}\fi}}
 \newcommand{\publinkrow}{\\[2pt]\publinks}
+\newif\ifanylink
 \newcommand{\pubmaybelinks}[1]{%
-  \def\lpaper{}\def\lproject{}\def\lcode{}%
+  \def\lpaper{}\def\lproject{}\def\lcode{}\def\lvideo{}%
   \ifcsname links@#1\endcsname\csname links@#1\endcsname\fi
-  \ifx\lpaper\empty\ifx\lproject\empty\ifx\lcode\empty\else\publinkrow\fi\else\publinkrow\fi\else\publinkrow\fi}
+  \ifcsname video@#1\endcsname\csname video@#1\endcsname\fi
+  \anylinkfalse
+  \ifx\lpaper\empty\else\anylinktrue\fi
+  \ifx\lproject\empty\else\anylinktrue\fi
+  \ifx\lcode\empty\else\anylinktrue\fi
+  \ifx\lvideo\empty\else\anylinktrue\fi
+  \ifanylink\publinkrow\fi}
 \input{sections/links}
 % inline icons only (Selected Publications list)
 \newcommand{\pubicons}[1]{%
-  \def\lpaper{}\def\lproject{}\def\lcode{}%
+  \def\lpaper{}\def\lproject{}\def\lcode{}\def\lvideo{}%
   \ifcsname links@#1\endcsname\csname links@#1\endcsname\fi
+  \ifcsname video@#1\endcsname\csname video@#1\endcsname\fi
   {\small\sffamily\color{accent}%
    \ifx\lpaper\empty\else\ \myhref[accent]{\lpaper}{\faFilePdf}\fi
    \ifx\lproject\empty\else\ \myhref[accent]{\lproject}{\faGlobe}\fi
-   \ifx\lcode\empty\else\ \myhref[accent]{\lcode}{\faGithub}\fi}}
+   \ifx\lcode\empty\else\ \myhref[accent]{\lcode}{\faGithub}\fi
+   \ifx\lvideo\empty\else\ \myhref[accent]{\lvideo}{\faYoutube}\fi}}
