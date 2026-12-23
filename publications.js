@@ -149,6 +149,7 @@ const AUTHOR_LINKS = {
   "Krishna Murthy Jatavallabhula": "https://krrish94.github.io/",
   "Nitish V. Thakor": "https://neuroengineering.bme.jhu.edu/",
   "Chaohao Yang": "https://louiscroix.github.io/",
+  "Jin Hong Moon": "https://jinhongmoon.com/",
   "Ankit Vaidya": "https://scholar.google.com/citations?user=IYizOPMAAAAJ&hl=en",
   "Annie Wang": "https://scholar.google.com/citations?user=8Pg7CpwAAAAJ&hl=en",
   "Ayush Sarkar": "https://siebelschool.illinois.edu/research/undergraduate-research/summer-research-experience-undergraduates/participants/ayush-sarkar",
@@ -537,6 +538,26 @@ if (typeof module !== 'undefined') {
 // );
 
 // Adding Publications
+
+addPublication(
+  "./images/looped_convnext.mp4",
+  "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+  "Chaohao Yang<sup>*</sup>, Jin Hong Moon, Anand Bhattad<sup>*</sup>",
+  "Preprint, arXiv 2026",
+  "https://arxiv.org/abs/2612.37755",
+  "https://looped-convnext.github.io/", // project page
+  "https://github.com/LouisCroix/looped-convnext", // code link
+  "https://arxiv.org/abs/2612.37755",
+  "", // github-repo-name
+  "Do looped vision models need self-attention? Reusing ConvNeXt blocks grows the receptive field with every pass, and at comparable parameter counts it beats the looped Transformers we tested in recognition, self-supervised learning, and generation.",
+  "In Submission",
+  "pre-print",
+  true,
+  true,
+  [],
+  "",
+  "2026-12-22"
+);
 
 addPublication(
   "./images/worldbind_backflip.mp4",
